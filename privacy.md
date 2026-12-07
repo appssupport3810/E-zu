@@ -1,6 +1,6 @@
 # Privacy Policy — E-zu
 
-_Last updated: December 2026_
+_Last updated: 7 December 2026_
 
 E-zu is a travel guide to Japan. We built it so that it works without collecting personal data.
 
@@ -22,9 +22,7 @@ Firebase identifies an installation with a random ID created by the app, not wit
 Photos are loaded from Wikimedia Commons (upload.wikimedia.org). When the app loads a photo, your device connects to Wikimedia's servers, which see your IP address as with any website. See the Wikimedia Foundation privacy policy. Each photo's author and license are shown in the app, in itineraries and on trip posters.
 
 ## Booking links and reviews
-"Tours & tickets", "Stay nearby", "Find near …", "Find and book …", "Tickets" and the links in "Before you go" open partner websites in your browser: KKday and GetYourGuide for tours and tickets, KKday for train tickets and passes and rental cars, Airalo for eSIMs, and Trip.com for places to stay (Booking.com when no location is known). The link contains only the place or town name and, for stays, the map location of the area you stay in, your trip dates and the number of travelers. Those sites have their own privacy policies. If you book, we may receive a commission; the partner may know you came from E-zu, for example through a partner code in the link and a cookie set by the partner's website. We receive no personal details about you.
-
-Which partner sites are shown depends on the region setting of your iPhone (Settings → General → Language & Region). This is read on your device only and is never sent anywhere.
+"Tours & tickets", "Stay nearby", "Find near …", "Find and book …", "Tickets" and the links in "Before you go" open partner websites in your browser: KKday for tours and tickets, train tickets and passes and rental cars, Airalo for eSIMs, and Trip.com for places to stay (Booking.com when no location is known). The link contains only the place or town name and, for stays, the map location of the area you stay in, your trip dates and the number of travelers. Those sites have their own privacy policies. If you book, we may receive a commission; the partner may know you came from E-zu, for example through a partner code in the link and a cookie set by the partner's website. We receive no personal details about you.
 
 "Google reviews" and "Shops on Google" open Google Maps with the place name only. Google's privacy policy applies there.
 

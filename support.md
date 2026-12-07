@@ -21,9 +21,6 @@ My Trip → About & privacy → How E-zu works.
 **How do I show an address to a taxi driver?**
 Open a place in your trip and tap "Show in Japanese". The card shows the name and address in large Japanese text.
 
-**Why do I see different booking sites from my friend?**
-E-zu shows the booking sites most people from your region use, based on your iPhone's region setting. You can change it under About → Booking sites.
-
 **Are event dates correct?**
 Festival and event dates change every year. Always check the official website before you go.
 
