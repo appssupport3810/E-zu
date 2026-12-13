@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>E-zu: แผนที่เที่ยวญี่ปุ่น — วางแผนเที่ยวญี่ปุ่นแบบคนท้องถิ่น</title>
+<meta name="description" content="แอปวางแผนเที่ยวญี่ปุ่นฟรีที่คนท้องถิ่นทำ สำรวจ 47 จังหวัดบนแผนที่วาดมือ เริ่มจากเส้นทางแนะนำ และเตรียมตัวด้วยเช็กลิสต์ก่อนออกเดินทาง ใช้ได้แบบออฟไลน์ รองรับ 6 ภาษา">
+<meta property="og:title" content="E-zu: Japan Travel Map">
+<meta property="og:description" content="แอปวางแผนเที่ยวญี่ปุ่นฟรีที่คนท้องถิ่นทำ สำรวจ 47 จังหวัดบนแผนที่วาดมือ เริ่มจากเส้นทางแนะนำ และเตรียมตัวด้วยเช็กลิสต์ก่อนออกเดินทาง ใช้ได้แบบออฟไลน์ รองรับ 6 ภาษา">
+<meta property="og:image" content="https://appssupport3810.github.io/E-zu/assets/share-th.jpg">
+<meta property="og:url" content="https://appssupport3810.github.io/E-zu/th/">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="apple-itunes-app" content="app-id=6838690406">
+<link rel="icon" type="image/png" href="../assets/icon-64.png">
+<link rel="apple-touch-icon" href="../assets/icon-180.png">
+<link rel="alternate" hreflang="en" href="https://appssupport3810.github.io/E-zu/">
+<link rel="alternate" hreflang="es" href="https://appssupport3810.github.io/E-zu/es/">
+<link rel="alternate" hreflang="ko" href="https://appssupport3810.github.io/E-zu/ko/">
+<link rel="alternate" hreflang="th" href="https://appssupport3810.github.io/E-zu/th/">
+<link rel="alternate" hreflang="zh-Hans" href="https://appssupport3810.github.io/E-zu/zh-Hans/">
+<link rel="alternate" hreflang="zh-Hant" href="https://appssupport3810.github.io/E-zu/zh-Hant/">
+<link rel="alternate" hreflang="x-default" href="https://appssupport3810.github.io/E-zu/">
+<style>
+  :root {
+    --washi: #EFE8DB; --paper: #FFFDF8; --sumi: #2B2622; --mid: #5E554C; --soft: #8A8076;
+    --shu: #C73E2A; --line: #DDD3C3;
+    --serif: "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif JP", "Noto Serif", "Noto Serif Thai", Georgia, serif;
+    --sans: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Apple SD Gothic Neo", "PingFang SC", "Sukhumvit Set", "Segoe UI", "Noto Sans", "Noto Sans Thai", Helvetica, Arial, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin: 0; background: var(--washi); color: var(--sumi); font: 17px/1.65 var(--sans); }
+  a { color: var(--shu); }
+  img { display: block; max-width: 100%; height: auto; }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 22px; }
+
+  header.top { padding: 18px 0 0; }
+  .head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 18px; }
+  .langs { display: flex; flex-wrap: wrap; gap: 4px 12px; font-size: 14px; }
+  .langs a { color: var(--mid); text-decoration: none; }
+  .langs a[aria-current] { color: var(--shu); font-weight: 600; }
+  :lang(ko) h1, :lang(ko) h2, :lang(th) h1, :lang(th) h2 { word-break: keep-all; }
+  .brand { display: flex; align-items: center; gap: 10px; font: 600 20px/1 var(--serif); color: var(--sumi); text-decoration: none; }
+  .brand img { width: 34px; height: 34px; border-radius: 8px; }
+
+  .hero { text-align: center; padding: 46px 0 18px; }
+  .bar { width: 56px; height: 7px; border-radius: 4px; background: var(--shu); margin: 0 auto 26px; }
+  h1, h2 { font-family: var(--serif); font-weight: 600; letter-spacing: .01em; }
+  h1 { font-size: clamp(34px, 6vw, 58px); line-height: 1.18; margin: 0 0 16px; }
+  .lead { color: var(--mid); font-size: clamp(17px, 2.2vw, 20px); max-width: 640px; margin: 0 auto 28px; }
+  .store { display: inline-flex; align-items: center; gap: 10px; background: var(--sumi); color: #fff; text-decoration: none;
+           padding: 14px 26px; border-radius: 999px; font-weight: 600; font-size: 17px; }
+  .store:hover { background: #000; }
+  .facts { color: var(--soft); font-size: 14px; margin-top: 14px; }
+
+  .pano { margin: 34px auto 0; max-width: 1400px; padding: 0 12px; }
+  .pano img { border-radius: 18px; box-shadow: 0 18px 40px rgba(60,40,20,.12); }
+
+  section.step { padding: 78px 0 0; }
+  .grid { display: grid; gap: 34px; align-items: center; grid-template-columns: 1fr; }
+  .num { font: 600 15px/1 var(--sans); letter-spacing: .14em; color: var(--shu); text-transform: uppercase; margin-bottom: 12px; }
+  h2 { font-size: clamp(28px, 4vw, 40px); line-height: 1.22; margin: 0 0 14px; }
+  .text p { color: var(--mid); margin: 0 0 12px; }
+  .text ul { margin: 6px 0 0; padding: 0; list-style: none; }
+  .text li { padding-left: 22px; position: relative; margin: 6px 0; color: var(--mid); }
+  .text li::before { content: ""; position: absolute; left: 4px; top: .68em; width: 8px; height: 8px; border-radius: 50%; background: var(--shu); }
+  .shots { display: grid; gap: 16px; grid-template-columns: 1fr 1fr; }
+  .shots.one { grid-template-columns: 1fr; max-width: 380px; margin: 0 auto; }
+  .shots img { border-radius: 14px; border: 1px solid var(--line); box-shadow: 0 12px 28px rgba(60,40,20,.10); }
+
+  .intro { max-width: 720px; margin: 0 auto; text-align: center; }
+  .intro p { color: var(--mid); }
+  .close { text-align: center; padding: 90px 0 30px; }
+  .shots.share { max-width: 640px; margin: 30px auto 0; }
+  .close h2 { margin-bottom: 10px; }
+  .facts-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin: 22px 0 30px; padding: 0; list-style: none; }
+  .facts-row li { background: var(--paper); border: 1px solid var(--line); border-radius: 999px; padding: 7px 16px; font-size: 15px; color: var(--mid); }
+
+  footer { border-top: 1px solid var(--line); margin-top: 60px; padding: 26px 0 40px; color: var(--soft); font-size: 14px; }
+  footer nav { display: flex; flex-wrap: wrap; gap: 18px; margin-bottom: 10px; }
+  footer p { margin: 6px 0; }
+
+  @media (min-width: 820px) {
+    .grid { grid-template-columns: 1fr 1.15fr; gap: 56px; }
+    .step.flip .text { order: 2; }
+  }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap head">
+    <a class="brand" href="../th/"><img src="../assets/icon-64.png" width="34" height="34" alt="">E-zu</a>
+    <nav class="langs"><a href="../" lang="en">English</a> <a href="../es/" lang="es">Español</a> <a href="../ko/" lang="ko">한국어</a> <a href="../th/" aria-current="page" lang="th">ไทย</a> <a href="../zh-Hans/" lang="zh-Hans">简体中文</a> <a href="../zh-Hant/" lang="zh-Hant">繁體中文</a></nav>
+  </div>
+</header>
+
+<main>
+  <div class="hero wrap">
+    <div class="bar"></div>
+    <h1>วางแผนเที่ยวญี่ปุ่น<br>แบบคนท้องถิ่น</h1>
+    <p class="lead">แผนที่วาดมือของทั้ง 47 จังหวัด ทริปที่คนที่อยู่ญี่ปุ่นจัดให้ และทุกอย่างที่ต้องเตรียมก่อนบิน</p>
+    <a class="store" href="https://apps.apple.com/app/id6838690406">ดาวน์โหลดบน App Store</a>
+    <p class="facts">ฟรี · iPhone</p>
+  </div>
+
+  <div class="pano">
+    <img src="../assets/hero-th.jpg" width="2100" height="1521" alt="หน้าจอ iPhone สามหน้า: แผนที่ญี่ปุ่น ภูมิภาคคันไซพร้อมรูป และรูปสถานที่ท่องเที่ยวในเกียวโต">
+  </div>
+
+  <section class="step wrap">
+    <div class="intro">
+      <div class="num">① ค้นหาง่าย</div>
+      <h2>แตะจังหวัด แล้วดูว่ามีอะไรบ้าง</h2>
+      <p>แตะภูมิภาค แล้วแตะจังหวัด สถานที่เด่น อาหารท้องถิ่น ย่านเก่า และสถานที่จากอนิเมะและภาพยนตร์จะขึ้นบนแผนที่วาดมือพร้อมรูปจริง ที่ไม่ควรพลาดขึ้นก่อน กว่า 600 สถานที่บอกเวลาที่ควรใช้ และที่โปรดของคุณจะอยู่บนแผนที่ด้วยบุ๊กมาร์ก</p>
+    </div>
+  </section>
+
+  <section class="step flip wrap">
+    <div class="grid">
+      <div class="text">
+        <div class="num">② วางแผนทริป</div>
+        <h2>เริ่มจากแผนของคนท้องถิ่น</h2>
+        <p>เลือกเส้นทางแนะนำ เช่น โกลเดนรูท คันไซ โตเกียวและภูเขาไฟฟูจิ ฮอกไกโด โอกินาวา แล้วเลือกวัน ทุกวันจะถูกจัดให้ครบ รวมถึงการเช็กอินโรงแรม หรือจะสร้างเองทีละวันก็ได้</p>
+        <ul><li>เวลาเดินทางทุกช่วงของวัน</li><li>อาหารท้องถิ่นที่ควรลองและที่พักแต่ละคืน</li><li>ตั๋ว ค่าใช้จ่าย และโน้ต เก็บไว้กับแต่ละจุด</li></ul>
+      </div>
+      <div class="shots"><img src="../assets/course-th.jpg" width="760" height="1320" loading="lazy" alt="พรีวิวเส้นทางแนะนำ พร้อมรูปปกและเส้นทาง"><img src="../assets/day-th.jpg" width="760" height="1320" loading="lazy" alt="แผนหนึ่งวัน พร้อมเวลาเดินทาง เวลาที่ใช้ และที่พักคืนนั้น"></div>
+    </div>
+  </section>
+
+  <section class="step wrap">
+    <div class="grid">
+      <div class="text">
+        <div class="num">③ มุมมองคนท้องถิ่น</div>
+        <h2>ควรไปเมื่อไร และสิ่งที่คนท้องถิ่นรู้</h2>
+        <p>ทุกจังหวัดบอกเดือนที่ดีที่สุดและเทศกาลที่กำลังจะมา เส้นทางแนะนำมีเคล็ดลับจากคนท้องถิ่น และทริปของคุณจะเตือนเรื่องวันหยุดยาวและสภาพอากาศในเดือนที่เดินทาง</p>
+      </div>
+      <div class="shots one"><img src="../assets/local-th.jpg" width="760" height="1320" loading="lazy" alt="เดือนที่ดีที่สุด โน้ตของเดือนที่เดินทาง เคล็ดลับท้องถิ่น และเทศกาล"></div>
+    </div>
+  </section>
+
+  <section class="step flip wrap">
+    <div class="grid">
+      <div class="text">
+        <div class="num">ก่อนบินและเมื่อถึงญี่ปุ่น</div>
+        <h2>พร้อมเที่ยว แม้พูดญี่ปุ่นไม่ได้</h2>
+        <p>เช็กลิสต์ก่อนออกเดินทางครอบคลุมพาสปอร์ต วีซ่า Visit Japan Web ยา การจอง eSIM และประกัน เมื่อถึงญี่ปุ่น ยื่นชื่อและที่อยู่สถานที่เป็นภาษาญี่ปุ่นตัวใหญ่ให้คนขับแท็กซี่ หรือยื่นบัตรอาหารให้พนักงานร้าน</p>
+        <ul><li>วันที่ 1 บอกวิธีเดินทางจากสนามบินเข้าเมือง</li><li>ประโยคแค่ชี้ให้ดู และเบอร์ฉุกเฉิน</li><li>แผนที่และข้อมูลสถานที่ใช้ได้แบบออฟไลน์</li></ul>
+      </div>
+      <div class="shots"><img src="../assets/check-th.jpg" width="760" height="1320" loading="lazy" alt="เช็กลิสต์ก่อนออกเดินทาง"><img src="../assets/taxi-th.jpg" width="760" height="1320" loading="lazy" alt="บัตรภาษาญี่ปุ่นตัวใหญ่สำหรับคนขับแท็กซี่และร้านอาหาร"></div>
+    </div>
+  </section>
+
+  <div class="close wrap">
+    <div class="bar"></div>
+    <h2>เปลี่ยนทริปเป็นโปสเตอร์ หรือพิมพ์ทุกวัน</h2>
+    <p class="lead">แชร์เส้นทางบนรูปที่ชอบ หรือเก็บเป็น PDF ที่มีชื่อภาษาญี่ปุ่นตัวใหญ่ ที่อยู่ และคิวอาร์โค้ดของที่พักแต่ละคืน</p>
+    <div class="shots share"><img src="../assets/poster-th.jpg" width="760" height="1320" loading="lazy" alt="โปสเตอร์ทริปบนรูปวัดคิโยมิซุ"><img src="../assets/pdf-th.jpg" width="760" height="1320" loading="lazy" alt="PDF ของทริป วันละหนึ่งหน้า"></div>
+    <ul class="facts-row"><li>ฟรี</li><li>ไม่มีโฆษณา</li><li>ไม่ต้องมีบัญชี</li><li>ใช้ออฟไลน์ได้</li><li>6 ภาษา</li></ul>
+    <a class="store" href="https://apps.apple.com/app/id6838690406">ดาวน์โหลดบน App Store</a>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <nav>
+      <a href="../support">ความช่วยเหลือ (ภาษาอังกฤษ)</a>
+      <a href="../privacy">นโยบายความเป็นส่วนตัว (ภาษาอังกฤษ)</a>
+      <a href="mailto:apps.support3810@gmail.com">ติดต่อ</a>
+    </nav>
+    <p>รูปสถานที่จากผู้ร่วมสร้าง Wikimedia Commons มีเครดิตในแอป รูปพื้นหลังโปสเตอร์: Jordy Meow / Wikimedia Commons (CC BY-SA 3.0)</p>
+    <p>iPhone และ App Store เป็นเครื่องหมายการค้าของ Apple Inc.</p>
+  </div>
+</footer>
+
+</body>
+</html>

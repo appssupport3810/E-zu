@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>E-zu: 일본 여행 지도 — 현지인처럼 일본 여행 계획하기</title>
+<meta name="description" content="현지인이 만든 무료 일본 여행 플래너. 손으로 그린 지도에서 47개 도도부현을 둘러보고, 모델 코스로 시작하고, &#x27;떠나기 전에&#x27; 체크리스트로 준비하세요. 오프라인과 6개 언어 지원.">
+<meta property="og:title" content="E-zu: Japan Travel Map">
+<meta property="og:description" content="현지인이 만든 무료 일본 여행 플래너. 손으로 그린 지도에서 47개 도도부현을 둘러보고, 모델 코스로 시작하고, &#x27;떠나기 전에&#x27; 체크리스트로 준비하세요. 오프라인과 6개 언어 지원.">
+<meta property="og:image" content="https://appssupport3810.github.io/E-zu/assets/share-ko.jpg">
+<meta property="og:url" content="https://appssupport3810.github.io/E-zu/ko/">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="apple-itunes-app" content="app-id=6838690406">
+<link rel="icon" type="image/png" href="../assets/icon-64.png">
+<link rel="apple-touch-icon" href="../assets/icon-180.png">
+<link rel="alternate" hreflang="en" href="https://appssupport3810.github.io/E-zu/">
+<link rel="alternate" hreflang="es" href="https://appssupport3810.github.io/E-zu/es/">
+<link rel="alternate" hreflang="ko" href="https://appssupport3810.github.io/E-zu/ko/">
+<link rel="alternate" hreflang="th" href="https://appssupport3810.github.io/E-zu/th/">
+<link rel="alternate" hreflang="zh-Hans" href="https://appssupport3810.github.io/E-zu/zh-Hans/">
+<link rel="alternate" hreflang="zh-Hant" href="https://appssupport3810.github.io/E-zu/zh-Hant/">
+<link rel="alternate" hreflang="x-default" href="https://appssupport3810.github.io/E-zu/">
+<style>
+  :root {
+    --washi: #EFE8DB; --paper: #FFFDF8; --sumi: #2B2622; --mid: #5E554C; --soft: #8A8076;
+    --shu: #C73E2A; --line: #DDD3C3;
+    --serif: "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif JP", "Noto Serif", "Noto Serif Thai", Georgia, serif;
+    --sans: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Apple SD Gothic Neo", "PingFang SC", "Sukhumvit Set", "Segoe UI", "Noto Sans", "Noto Sans Thai", Helvetica, Arial, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin: 0; background: var(--washi); color: var(--sumi); font: 17px/1.65 var(--sans); }
+  a { color: var(--shu); }
+  img { display: block; max-width: 100%; height: auto; }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 22px; }
+
+  header.top { padding: 18px 0 0; }
+  .head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 18px; }
+  .langs { display: flex; flex-wrap: wrap; gap: 4px 12px; font-size: 14px; }
+  .langs a { color: var(--mid); text-decoration: none; }
+  .langs a[aria-current] { color: var(--shu); font-weight: 600; }
+  :lang(ko) h1, :lang(ko) h2, :lang(th) h1, :lang(th) h2 { word-break: keep-all; }
+  .brand { display: flex; align-items: center; gap: 10px; font: 600 20px/1 var(--serif); color: var(--sumi); text-decoration: none; }
+  .brand img { width: 34px; height: 34px; border-radius: 8px; }
+
+  .hero { text-align: center; padding: 46px 0 18px; }
+  .bar { width: 56px; height: 7px; border-radius: 4px; background: var(--shu); margin: 0 auto 26px; }
+  h1, h2 { font-family: var(--serif); font-weight: 600; letter-spacing: .01em; }
+  h1 { font-size: clamp(34px, 6vw, 58px); line-height: 1.18; margin: 0 0 16px; }
+  .lead { color: var(--mid); font-size: clamp(17px, 2.2vw, 20px); max-width: 640px; margin: 0 auto 28px; }
+  .store { display: inline-flex; align-items: center; gap: 10px; background: var(--sumi); color: #fff; text-decoration: none;
+           padding: 14px 26px; border-radius: 999px; font-weight: 600; font-size: 17px; }
+  .store:hover { background: #000; }
+  .facts { color: var(--soft); font-size: 14px; margin-top: 14px; }
+
+  .pano { margin: 34px auto 0; max-width: 1400px; padding: 0 12px; }
+  .pano img { border-radius: 18px; box-shadow: 0 18px 40px rgba(60,40,20,.12); }
+
+  section.step { padding: 78px 0 0; }
+  .grid { display: grid; gap: 34px; align-items: center; grid-template-columns: 1fr; }
+  .num { font: 600 15px/1 var(--sans); letter-spacing: .14em; color: var(--shu); text-transform: uppercase; margin-bottom: 12px; }
+  h2 { font-size: clamp(28px, 4vw, 40px); line-height: 1.22; margin: 0 0 14px; }
+  .text p { color: var(--mid); margin: 0 0 12px; }
+  .text ul { margin: 6px 0 0; padding: 0; list-style: none; }
+  .text li { padding-left: 22px; position: relative; margin: 6px 0; color: var(--mid); }
+  .text li::before { content: ""; position: absolute; left: 4px; top: .68em; width: 8px; height: 8px; border-radius: 50%; background: var(--shu); }
+  .shots { display: grid; gap: 16px; grid-template-columns: 1fr 1fr; }
+  .shots.one { grid-template-columns: 1fr; max-width: 380px; margin: 0 auto; }
+  .shots img { border-radius: 14px; border: 1px solid var(--line); box-shadow: 0 12px 28px rgba(60,40,20,.10); }
+
+  .intro { max-width: 720px; margin: 0 auto; text-align: center; }
+  .intro p { color: var(--mid); }
+  .close { text-align: center; padding: 90px 0 30px; }
+  .shots.share { max-width: 640px; margin: 30px auto 0; }
+  .close h2 { margin-bottom: 10px; }
+  .facts-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin: 22px 0 30px; padding: 0; list-style: none; }
+  .facts-row li { background: var(--paper); border: 1px solid var(--line); border-radius: 999px; padding: 7px 16px; font-size: 15px; color: var(--mid); }
+
+  footer { border-top: 1px solid var(--line); margin-top: 60px; padding: 26px 0 40px; color: var(--soft); font-size: 14px; }
+  footer nav { display: flex; flex-wrap: wrap; gap: 18px; margin-bottom: 10px; }
+  footer p { margin: 6px 0; }
+
+  @media (min-width: 820px) {
+    .grid { grid-template-columns: 1fr 1.15fr; gap: 56px; }
+    .step.flip .text { order: 2; }
+  }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap head">
+    <a class="brand" href="../ko/"><img src="../assets/icon-64.png" width="34" height="34" alt="">E-zu</a>
+    <nav class="langs"><a href="../" lang="en">English</a> <a href="../es/" lang="es">Español</a> <a href="../ko/" aria-current="page" lang="ko">한국어</a> <a href="../th/" lang="th">ไทย</a> <a href="../zh-Hans/" lang="zh-Hans">简体中文</a> <a href="../zh-Hant/" lang="zh-Hant">繁體中文</a></nav>
+  </div>
+</header>
+
+<main>
+  <div class="hero wrap">
+    <div class="bar"></div>
+    <h1>현지인처럼<br>일본 여행 계획</h1>
+    <p class="lead">손으로 그린 47개 도도부현 지도, 일본에 사는 사람이 짠 여행 일정, 그리고 출발 전에 필요한 모든 것.</p>
+    <a class="store" href="https://apps.apple.com/app/id6838690406">App Store에서 다운로드</a>
+    <p class="facts">무료 · iPhone</p>
+  </div>
+
+  <div class="pano">
+    <img src="../assets/hero-ko.jpg" width="2100" height="1521" alt="iPhone 화면 세 개: 일본 지도, 사진이 나온 간사이 지방, 교토 명소 사진 목록">
+  </div>
+
+  <section class="step wrap">
+    <div class="intro">
+      <div class="num">① 쉽게 찾아보기</div>
+      <h2>도도부현을 누르면 볼거리가 한눈에</h2>
+      <p>지역을 누르고 도도부현을 누르세요. 명소, 향토 음식, 옛 거리, 애니메이션과 영화 성지가 손으로 그린 지도 위에 실제 사진과 함께 나와요. 꼭 가볼 곳이 먼저 나오고, 600곳이 넘는 장소에 머무는 시간이 나오며, 즐겨찾기한 곳은 지도에 북마크로 표시돼요.</p>
+    </div>
+  </section>
+
+  <section class="step flip wrap">
+    <div class="grid">
+      <div class="text">
+        <div class="num">② 여행 계획하기</div>
+        <h2>현지인의 일정으로 시작하세요</h2>
+        <p>골든 루트, 간사이, 도쿄와 후지산, 홋카이도, 오키나와 중에서 모델 코스를 고르고 날짜만 정하면, 호텔 체크인까지 매일 일정이 채워져요. 하루하루 직접 만들 수도 있어요.</p>
+        <ul><li>하루의 모든 구간 이동 시간</li><li>꼭 먹어 볼 향토 음식과 매일 밤 숙소</li><li>티켓, 비용, 메모를 장소마다 함께 보관</li></ul>
+      </div>
+      <div class="shots"><img src="../assets/course-ko.jpg" width="760" height="1320" loading="lazy" alt="모델 코스 미리보기: 표지 사진과 경로"><img src="../assets/day-ko.jpg" width="760" height="1320" loading="lazy" alt="이동 시간, 머무는 시간, 그날 밤 숙소가 나온 하루 일정"></div>
+    </div>
+  </section>
+
+  <section class="step wrap">
+    <div class="grid">
+      <div class="text">
+        <div class="num">③ 현지인의 눈</div>
+        <h2>언제 가면 좋은지, 현지인만 아는 것</h2>
+        <p>도도부현마다 가기 좋은 달과 다가오는 축제를 보여 줘요. 모델 코스에는 현지인 팁이 있고, 여행하는 달의 연휴와 날씨도 미리 알려 줘요.</p>
+      </div>
+      <div class="shots one"><img src="../assets/local-ko.jpg" width="760" height="1320" loading="lazy" alt="가기 좋은 달, 여행하는 달의 메모, 현지인 팁, 축제"></div>
+    </div>
+  </section>
+
+  <section class="step flip wrap">
+    <div class="grid">
+      <div class="text">
+        <div class="num">출발 전에, 그리고 일본에서</div>
+        <h2>일본어를 몰라도 준비 끝</h2>
+        <p>&#x27;떠나기 전에&#x27; 체크리스트로 여권, 비자, Visit Japan Web, 약, 예약, eSIM, 보험을 챙기세요. 일본에서는 장소의 이름과 주소를 큰 일본어로 택시 기사님께 보여 주거나, 음식 카드를 식당 직원에게 보여 줄 수 있어요.</p>
+        <ul><li>1일째에 공항에서 시내로 가는 방법</li><li>가리키기만 하면 되는 일본어 문장과 긴급 전화번호</li><li>지도와 장소 정보는 오프라인에서도</li></ul>
+      </div>
+      <div class="shots"><img src="../assets/check-ko.jpg" width="760" height="1320" loading="lazy" alt="&#x27;떠나기 전에&#x27; 체크리스트"><img src="../assets/taxi-ko.jpg" width="760" height="1320" loading="lazy" alt="택시 기사님과 식당 직원에게 보여 줄 큰 일본어 카드"></div>
+    </div>
+  </section>
+
+  <div class="close wrap">
+    <div class="bar"></div>
+    <h2>여행을 포스터로, 또는 하루하루 인쇄해서</h2>
+    <p class="lead">좋아하는 사진 위에 경로를 올려 공유하거나, 큰 일본어 이름과 주소, 매일 밤 숙소의 QR 코드가 담긴 PDF로 간직하세요.</p>
+    <div class="shots share"><img src="../assets/poster-ko.jpg" width="760" height="1320" loading="lazy" alt="기요미즈데라 사진 위에 그린 여행 포스터"><img src="../assets/pdf-ko.jpg" width="760" height="1320" loading="lazy" alt="하루 한 페이지의 여행 PDF"></div>
+    <ul class="facts-row"><li>무료</li><li>광고 없음</li><li>계정 없음</li><li>오프라인</li><li>6개 언어</li></ul>
+    <a class="store" href="https://apps.apple.com/app/id6838690406">App Store에서 다운로드</a>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <nav>
+      <a href="../support">지원 (영어)</a>
+      <a href="../privacy">개인정보 처리방침 (영어)</a>
+      <a href="mailto:apps.support3810@gmail.com">문의</a>
+    </nav>
+    <p>장소 사진은 Wikimedia Commons 기여자들의 작품이며, 앱에 출처가 표시되어 있어요. 포스터 배경 사진: Jordy Meow / Wikimedia Commons (CC BY-SA 3.0).</p>
+    <p>iPhone과 App Store는 Apple Inc.의 상표입니다.</p>
+  </div>
+</footer>
+
+</body>
+</html>

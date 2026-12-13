@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>E-zu：日本旅遊地圖 — 像在地人一樣規劃日本之旅</title>
+<meta name="description" content="由在地人打造的免費日本旅行規劃 App。在手繪地圖上探索 47 個都道府縣，從推薦路線出發，再用出發前清單做好準備。可離線使用，支援 6 種語言。">
+<meta property="og:title" content="E-zu: Japan Travel Map">
+<meta property="og:description" content="由在地人打造的免費日本旅行規劃 App。在手繪地圖上探索 47 個都道府縣，從推薦路線出發，再用出發前清單做好準備。可離線使用，支援 6 種語言。">
+<meta property="og:image" content="https://appssupport3810.github.io/E-zu/assets/share-zh-Hant.jpg">
+<meta property="og:url" content="https://appssupport3810.github.io/E-zu/zh-Hant/">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="apple-itunes-app" content="app-id=6838690406">
+<link rel="icon" type="image/png" href="../assets/icon-64.png">
+<link rel="apple-touch-icon" href="../assets/icon-180.png">
+<link rel="alternate" hreflang="en" href="https://appssupport3810.github.io/E-zu/">
+<link rel="alternate" hreflang="es" href="https://appssupport3810.github.io/E-zu/es/">
+<link rel="alternate" hreflang="ko" href="https://appssupport3810.github.io/E-zu/ko/">
+<link rel="alternate" hreflang="th" href="https://appssupport3810.github.io/E-zu/th/">
+<link rel="alternate" hreflang="zh-Hans" href="https://appssupport3810.github.io/E-zu/zh-Hans/">
+<link rel="alternate" hreflang="zh-Hant" href="https://appssupport3810.github.io/E-zu/zh-Hant/">
+<link rel="alternate" hreflang="x-default" href="https://appssupport3810.github.io/E-zu/">
+<style>
+  :root {
+    --washi: #EFE8DB; --paper: #FFFDF8; --sumi: #2B2622; --mid: #5E554C; --soft: #8A8076;
+    --shu: #C73E2A; --line: #DDD3C3;
+    --serif: "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif JP", "Noto Serif", "Noto Serif Thai", Georgia, serif;
+    --sans: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Apple SD Gothic Neo", "PingFang SC", "Sukhumvit Set", "Segoe UI", "Noto Sans", "Noto Sans Thai", Helvetica, Arial, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin: 0; background: var(--washi); color: var(--sumi); font: 17px/1.65 var(--sans); }
+  a { color: var(--shu); }
+  img { display: block; max-width: 100%; height: auto; }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 22px; }
+
+  header.top { padding: 18px 0 0; }
+  .head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 18px; }
+  .langs { display: flex; flex-wrap: wrap; gap: 4px 12px; font-size: 14px; }
+  .langs a { color: var(--mid); text-decoration: none; }
+  .langs a[aria-current] { color: var(--shu); font-weight: 600; }
+  :lang(ko) h1, :lang(ko) h2, :lang(th) h1, :lang(th) h2 { word-break: keep-all; }
+  .brand { display: flex; align-items: center; gap: 10px; font: 600 20px/1 var(--serif); color: var(--sumi); text-decoration: none; }
+  .brand img { width: 34px; height: 34px; border-radius: 8px; }
+
+  .hero { text-align: center; padding: 46px 0 18px; }
+  .bar { width: 56px; height: 7px; border-radius: 4px; background: var(--shu); margin: 0 auto 26px; }
+  h1, h2 { font-family: var(--serif); font-weight: 600; letter-spacing: .01em; }
+  h1 { font-size: clamp(34px, 6vw, 58px); line-height: 1.18; margin: 0 0 16px; }
+  .lead { color: var(--mid); font-size: clamp(17px, 2.2vw, 20px); max-width: 640px; margin: 0 auto 28px; }
+  .store { display: inline-flex; align-items: center; gap: 10px; background: var(--sumi); color: #fff; text-decoration: none;
+           padding: 14px 26px; border-radius: 999px; font-weight: 600; font-size: 17px; }
+  .store:hover { background: #000; }
+  .facts { color: var(--soft); font-size: 14px; margin-top: 14px; }
+
+  .pano { margin: 34px auto 0; max-width: 1400px; padding: 0 12px; }
+  .pano img { border-radius: 18px; box-shadow: 0 18px 40px rgba(60,40,20,.12); }
+
+  section.step { padding: 78px 0 0; }
+  .grid { display: grid; gap: 34px; align-items: center; grid-template-columns: 1fr; }
+  .num { font: 600 15px/1 var(--sans); letter-spacing: .14em; color: var(--shu); text-transform: uppercase; margin-bottom: 12px; }
+  h2 { font-size: clamp(28px, 4vw, 40px); line-height: 1.22; margin: 0 0 14px; }
+  .text p { color: var(--mid); margin: 0 0 12px; }
+  .text ul { margin: 6px 0 0; padding: 0; list-style: none; }
+  .text li { padding-left: 22px; position: relative; margin: 6px 0; color: var(--mid); }
+  .text li::before { content: ""; position: absolute; left: 4px; top: .68em; width: 8px; height: 8px; border-radius: 50%; background: var(--shu); }
+  .shots { display: grid; gap: 16px; grid-template-columns: 1fr 1fr; }
+  .shots.one { grid-template-columns: 1fr; max-width: 380px; margin: 0 auto; }
+  .shots img { border-radius: 14px; border: 1px solid var(--line); box-shadow: 0 12px 28px rgba(60,40,20,.10); }
+
+  .intro { max-width: 720px; margin: 0 auto; text-align: center; }
+  .intro p { color: var(--mid); }
+  .close { text-align: center; padding: 90px 0 30px; }
+  .shots.share { max-width: 640px; margin: 30px auto 0; }
+  .close h2 { margin-bottom: 10px; }
+  .facts-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin: 22px 0 30px; padding: 0; list-style: none; }
+  .facts-row li { background: var(--paper); border: 1px solid var(--line); border-radius: 999px; padding: 7px 16px; font-size: 15px; color: var(--mid); }
+
+  footer { border-top: 1px solid var(--line); margin-top: 60px; padding: 26px 0 40px; color: var(--soft); font-size: 14px; }
+  footer nav { display: flex; flex-wrap: wrap; gap: 18px; margin-bottom: 10px; }
+  footer p { margin: 6px 0; }
+
+  @media (min-width: 820px) {
+    .grid { grid-template-columns: 1fr 1.15fr; gap: 56px; }
+    .step.flip .text { order: 2; }
+  }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap head">
+    <a class="brand" href="../zh-Hant/"><img src="../assets/icon-64.png" width="34" height="34" alt="">E-zu</a>
+    <nav class="langs"><a href="../" lang="en">English</a> <a href="../es/" lang="es">Español</a> <a href="../ko/" lang="ko">한국어</a> <a href="../th/" lang="th">ไทย</a> <a href="../zh-Hans/" lang="zh-Hans">简体中文</a> <a href="../zh-Hant/" aria-current="page" lang="zh-Hant">繁體中文</a></nav>
+  </div>
+</header>
+
+<main>
+  <div class="hero wrap">
+    <div class="bar"></div>
+    <h1>像在地人一樣<br>規劃日本之旅</h1>
+    <p class="lead">47 個都道府縣的手繪地圖、住在日本的人設計的行程，以及出發前需要的一切。</p>
+    <a class="store" href="https://apps.apple.com/app/id6838690406">在 App Store 下載</a>
+    <p class="facts">免費 · iPhone</p>
+  </div>
+
+  <div class="pano">
+    <img src="../assets/hero-zh-Hant.jpg" width="2100" height="1521" alt="三個 iPhone 畫面：日本地圖、附照片的關西地區，以及京都景點的照片列表">
+  </div>
+
+  <section class="step wrap">
+    <div class="intro">
+      <div class="num">① 輕鬆查找</div>
+      <h2>點一下都道府縣，看看有什麼</h2>
+      <p>點選地區，再點選都道府縣。景點、在地美食、老街以及動畫和電影的聖地，都會和真實照片一起出現在手繪地圖上。必去的地點排在最前面，600 多個地點附有建議停留時間，收藏的地點會以書籤顯示在地圖上。</p>
+    </div>
+  </section>
+
+  <section class="step flip wrap">
+    <div class="grid">
+      <div class="text">
+        <div class="num">② 規劃行程</div>
+        <h2>從在地人的行程開始</h2>
+        <p>選一條推薦路線——黃金路線、關西、東京和富士山、北海道、沖繩——選好日期，每天的行程就會自動填好，連飯店入住也包含在內。也可以自己一天天安排。</p>
+        <ul><li>一天中每一段路的交通時間</li><li>推薦的在地美食和每晚的住宿</li><li>車票、費用和備註，跟著每一站保存</li></ul>
+      </div>
+      <div class="shots"><img src="../assets/course-zh-Hant.jpg" width="760" height="1320" loading="lazy" alt="推薦路線預覽：封面照片和路線"><img src="../assets/day-zh-Hant.jpg" width="760" height="1320" loading="lazy" alt="一天的行程：交通時間、停留時間和當晚飯店"></div>
+    </div>
+  </section>
+
+  <section class="step wrap">
+    <div class="grid">
+      <div class="text">
+        <div class="num">③ 在地人的眼光</div>
+        <h2>什麼時候去，在地人才知道的事</h2>
+        <p>每個都道府縣都會顯示最佳造訪月份和即將舉行的祭典。推薦路線附有在地人建議，你的行程還會提醒旅行月份裡的連假和天氣。</p>
+      </div>
+      <div class="shots one"><img src="../assets/local-zh-Hant.jpg" width="760" height="1320" loading="lazy" alt="最佳月份、旅行月份的提醒、在地人建議和祭典"></div>
+    </div>
+  </section>
+
+  <section class="step flip wrap">
+    <div class="grid">
+      <div class="text">
+        <div class="num">出發前，以及到了日本</div>
+        <h2>不會日文也能準備好</h2>
+        <p>出發前清單涵蓋護照、簽證、Visit Japan Web、藥品、預訂、eSIM 和保險。到了日本，可以用大字日文把地點的名稱和地址出示給計程車司機，或把飲食卡出示給餐廳店員。</p>
+        <ul><li>第 1 天告訴你如何從機場進入市區</li><li>指給對方看就能溝通的日文句子和緊急電話</li><li>地圖和地點資訊離線也能用</li></ul>
+      </div>
+      <div class="shots"><img src="../assets/check-zh-Hant.jpg" width="760" height="1320" loading="lazy" alt="出發前清單"><img src="../assets/taxi-zh-Hant.jpg" width="760" height="1320" loading="lazy" alt="給計程車司機和餐廳看的大字日文卡片"></div>
+    </div>
+  </section>
+
+  <div class="close wrap">
+    <div class="bar"></div>
+    <h2>把旅程做成海報，或列印每一天</h2>
+    <p class="lead">把路線放在你喜歡的照片上分享，或存成 PDF，附大字日文名稱、地址和每晚住宿的 QR 碼。</p>
+    <div class="shots share"><img src="../assets/poster-zh-Hant.jpg" width="760" height="1320" loading="lazy" alt="畫在清水寺照片上的旅行海報"><img src="../assets/pdf-zh-Hant.jpg" width="760" height="1320" loading="lazy" alt="一天一頁的行程 PDF"></div>
+    <ul class="facts-row"><li>免費</li><li>無廣告</li><li>不需帳號</li><li>可離線使用</li><li>6 種語言</li></ul>
+    <a class="store" href="https://apps.apple.com/app/id6838690406">在 App Store 下載</a>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <nav>
+      <a href="../support">支援（英文）</a>
+      <a href="../privacy">隱私權政策（英文）</a>
+      <a href="mailto:apps.support3810@gmail.com">聯絡我們</a>
+    </nav>
+    <p>地點照片來自 Wikimedia Commons 的貢獻者，在 App 中有標示。海報背景照片：Jordy Meow / Wikimedia Commons（CC BY-SA 3.0）。</p>
+    <p>iPhone 和 App Store 是 Apple Inc. 的商標。</p>
+  </div>
+</footer>
+
+</body>
+</html>
